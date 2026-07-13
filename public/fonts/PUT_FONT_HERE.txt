@@ -1,0 +1,7 @@
+Place your MGN Humble font files here:
+
+  public/fonts/MGN Humble   ← primary (best performance)
+  public/fonts/MGNHumble.woff    ← fallback (optional)
+
+The @font-face rule in globals.css already points to these paths.
+Until the file is placed here, the fallback chain triggers: "Playfair Display" → Georgia → serif.

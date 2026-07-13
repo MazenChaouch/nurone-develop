@@ -1,0 +1,792 @@
+{
+  "C:\\genieops\\nurone\\components.json": {
+    "mtime": 1780096394.615024,
+    "ast_hash": "d780b096f9ba1bb5e0c5759fd8ce81e2",
+    "semantic_hash": "d780b096f9ba1bb5e0c5759fd8ce81e2"
+  },
+  "C:\\genieops\\nurone\\eslint.config.mjs": {
+    "mtime": 1780096394.615024,
+    "ast_hash": "6c4307ffa009658f5c97f5629094c0c2",
+    "semantic_hash": "6c4307ffa009658f5c97f5629094c0c2"
+  },
+  "C:\\genieops\\nurone\\next.config.ts": {
+    "mtime": 1780096394.615024,
+    "ast_hash": "bd68c3f3af66c4eeba0f46f8cd849cd5",
+    "semantic_hash": "bd68c3f3af66c4eeba0f46f8cd849cd5"
+  },
+  "C:\\genieops\\nurone\\package.json": {
+    "mtime": 1780096394.6310146,
+    "ast_hash": "f1d5d80456487d5185df3bffb4f6a534",
+    "semantic_hash": "f1d5d80456487d5185df3bffb4f6a534"
+  },
+  "C:\\genieops\\nurone\\postcss.config.mjs": {
+    "mtime": 1780096394.6310146,
+    "ast_hash": "481fac0fdecd70e1821cc30b86030c1a",
+    "semantic_hash": "481fac0fdecd70e1821cc30b86030c1a"
+  },
+  "C:\\genieops\\nurone\\sanity.cli.ts": {
+    "mtime": 1780096394.7541122,
+    "ast_hash": "ff340733b19efba62becd104ce88714c",
+    "semantic_hash": "ff340733b19efba62becd104ce88714c"
+  },
+  "C:\\genieops\\nurone\\sanity.config.ts": {
+    "mtime": 1780096394.7541122,
+    "ast_hash": "614349b0fb0fe3789f57514603e593ee",
+    "semantic_hash": "614349b0fb0fe3789f57514603e593ee"
+  },
+  "C:\\genieops\\nurone\\tsconfig.json": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "33505ac8b2549017101af8b0798758ad",
+    "semantic_hash": "33505ac8b2549017101af8b0798758ad"
+  },
+  "C:\\genieops\\nurone\\design-system\\index.ts": {
+    "mtime": 1780096394.615024,
+    "ast_hash": "166a09d6bf38034c552302af99b83b5e",
+    "semantic_hash": "166a09d6bf38034c552302af99b83b5e"
+  },
+  "C:\\genieops\\nurone\\design-system\\tokens\\colors.ts": {
+    "mtime": 1780096394.615024,
+    "ast_hash": "cafe410d248d12f30c092b41aae2b268",
+    "semantic_hash": "cafe410d248d12f30c092b41aae2b268"
+  },
+  "C:\\genieops\\nurone\\design-system\\tokens\\dimensions.ts": {
+    "mtime": 1780096394.615024,
+    "ast_hash": "7fa2d4bf714e51a2d2a1cc8b98f4e6b3",
+    "semantic_hash": "7fa2d4bf714e51a2d2a1cc8b98f4e6b3"
+  },
+  "C:\\genieops\\nurone\\design-system\\tokens\\index.ts": {
+    "mtime": 1780096394.615024,
+    "ast_hash": "2f377e435fb95cf2112794cb3479e1d8",
+    "semantic_hash": "2f377e435fb95cf2112794cb3479e1d8"
+  },
+  "C:\\genieops\\nurone\\design-system\\tokens\\motion.ts": {
+    "mtime": 1780096394.615024,
+    "ast_hash": "a0d5ad697089e00419eb3230b8623ca5",
+    "semantic_hash": "a0d5ad697089e00419eb3230b8623ca5"
+  },
+  "C:\\genieops\\nurone\\design-system\\tokens\\typography.ts": {
+    "mtime": 1780096394.615024,
+    "ast_hash": "25383a975ad77c41a2bf13cfb9e52b9f",
+    "semantic_hash": "25383a975ad77c41a2bf13cfb9e52b9f"
+  },
+  "C:\\genieops\\nurone\\design-system\\utils\\cn.ts": {
+    "mtime": 1780096394.615024,
+    "ast_hash": "1b1b20175ad71fd3dd8d3b175392b515",
+    "semantic_hash": "1b1b20175ad71fd3dd8d3b175392b515"
+  },
+  "C:\\genieops\\nurone\\design-system\\utils\\effects.ts": {
+    "mtime": 1780096394.615024,
+    "ast_hash": "fdb3425d82e1abdc0dd9edec731950c7",
+    "semantic_hash": "fdb3425d82e1abdc0dd9edec731950c7"
+  },
+  "C:\\genieops\\nurone\\design-system\\variants\\components.ts": {
+    "mtime": 1780096394.615024,
+    "ast_hash": "7ab9fe5c41cd514e076139f026987fef",
+    "semantic_hash": "7ab9fe5c41cd514e076139f026987fef"
+  },
+  "C:\\genieops\\nurone\\src\\app\\layout.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "bf25211c400a78c2630d52aa94230a79",
+    "semantic_hash": "bf25211c400a78c2630d52aa94230a79"
+  },
+  "C:\\genieops\\nurone\\src\\app\\page.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "05929a3d3add7c816ab0eea98fde4ce0",
+    "semantic_hash": "05929a3d3add7c816ab0eea98fde4ce0"
+  },
+  "C:\\genieops\\nurone\\src\\app\\blog\\page.tsx": {
+    "mtime": 1780096394.7541122,
+    "ast_hash": "183aa52a5fb02a1995b2b3fedbe6ad70",
+    "semantic_hash": "183aa52a5fb02a1995b2b3fedbe6ad70"
+  },
+  "C:\\genieops\\nurone\\src\\app\\blog\\[id]\\page.tsx": {
+    "mtime": 1780096394.7541122,
+    "ast_hash": "ddb79e38debe5877e09a1e7f3b8070f4",
+    "semantic_hash": "ddb79e38debe5877e09a1e7f3b8070f4"
+  },
+  "C:\\genieops\\nurone\\src\\app\\studio\\[[...tool]]\\page.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "910e9191dab2500845bf92aebd51162f",
+    "semantic_hash": "910e9191dab2500845bf92aebd51162f"
+  },
+  "C:\\genieops\\nurone\\src\\components\\aurora.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "1cc1a9b82efb8412dfdd774491cf640d",
+    "semantic_hash": "1cc1a9b82efb8412dfdd774491cf640d"
+  },
+  "C:\\genieops\\nurone\\src\\components\\contact-modal.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "c2caaaa72cc26d1b65e7bd7084d0e666",
+    "semantic_hash": "c2caaaa72cc26d1b65e7bd7084d0e666"
+  },
+  "C:\\genieops\\nurone\\src\\components\\energy-beam.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "a1d360a41170c0c4c511f9b6ed705dc0",
+    "semantic_hash": "a1d360a41170c0c4c511f9b6ed705dc0"
+  },
+  "C:\\genieops\\nurone\\src\\components\\floating-lines.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "6c791ee981567fe192dfe654c21e9855",
+    "semantic_hash": "6c791ee981567fe192dfe654c21e9855"
+  },
+  "C:\\genieops\\nurone\\src\\components\\hover-footer.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "970b256c9a6c6a155743a1fc5ca2b6ca",
+    "semantic_hash": "970b256c9a6c6a155743a1fc5ca2b6ca"
+  },
+  "C:\\genieops\\nurone\\src\\components\\intro-overlay.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "095da4ef8ee4670d8969db148415e987",
+    "semantic_hash": "095da4ef8ee4670d8969db148415e987"
+  },
+  "C:\\genieops\\nurone\\src\\components\\laser-flow.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "4db6476af1e6c8f3e9e07aef3fb97213",
+    "semantic_hash": "4db6476af1e6c8f3e9e07aef3fb97213"
+  },
+  "C:\\genieops\\nurone\\src\\components\\light-rays.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "3b11bf7bcbe62aebb742920faf03c887",
+    "semantic_hash": "3b11bf7bcbe62aebb742920faf03c887"
+  },
+  "C:\\genieops\\nurone\\src\\components\\liquid-glass-test.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "d471bb6e658b01955d1e35a6681438c4",
+    "semantic_hash": "d471bb6e658b01955d1e35a6681438c4"
+  },
+  "C:\\genieops\\nurone\\src\\components\\nurone-footer-section.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "db6bdc6ef97cbe1c9f086e448144b472",
+    "semantic_hash": "db6bdc6ef97cbe1c9f086e448144b472"
+  },
+  "C:\\genieops\\nurone\\src\\components\\nurone-hover-section.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "2fa0ed188a7ec71e591f0cb3f1b6fd87",
+    "semantic_hash": "2fa0ed188a7ec71e591f0cb3f1b6fd87"
+  },
+  "C:\\genieops\\nurone\\src\\components\\scrollbar-controller.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "2430cd76877820b0e6438bc565b0eefd",
+    "semantic_hash": "2430cd76877820b0e6438bc565b0eefd"
+  },
+  "C:\\genieops\\nurone\\src\\components\\blog\\blog-article-hero.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "7c6cead57ebb0cafc91df29b0b0f4b2b",
+    "semantic_hash": "7c6cead57ebb0cafc91df29b0b0f4b2b"
+  },
+  "C:\\genieops\\nurone\\src\\components\\blog\\blog-content.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "165d826673887568e66f23bea3f58ff1",
+    "semantic_hash": "165d826673887568e66f23bea3f58ff1"
+  },
+  "C:\\genieops\\nurone\\src\\components\\blog\\blog-cta-button.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "eafa140e37d2f12a42fbf5afde67eb5f",
+    "semantic_hash": "eafa140e37d2f12a42fbf5afde67eb5f"
+  },
+  "C:\\genieops\\nurone\\src\\components\\blog\\blog-cta.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "ca2ca46b078ef1d8b4d0dbedb059dfca",
+    "semantic_hash": "ca2ca46b078ef1d8b4d0dbedb059dfca"
+  },
+  "C:\\genieops\\nurone\\src\\components\\blog\\blog-hero.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "22194bfb4f693a3694cb10529e7129d2",
+    "semantic_hash": "22194bfb4f693a3694cb10529e7129d2"
+  },
+  "C:\\genieops\\nurone\\src\\components\\blog\\blog-subscribe-form.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "41b5dd666469ca00b4a1da8b0b23a2cc",
+    "semantic_hash": "41b5dd666469ca00b4a1da8b0b23a2cc"
+  },
+  "C:\\genieops\\nurone\\src\\components\\blog\\blog-upnext.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "933df224f0926cb56c9abb5f0fad7c51",
+    "semantic_hash": "933df224f0926cb56c9abb5f0fad7c51"
+  },
+  "C:\\genieops\\nurone\\src\\components\\layout\\container.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "953c4ae10df42daa967a131320a8e7c4",
+    "semantic_hash": "953c4ae10df42daa967a131320a8e7c4"
+  },
+  "C:\\genieops\\nurone\\src\\components\\layout\\footer.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "581b0454b1a003083a81564e26214eb9",
+    "semantic_hash": "581b0454b1a003083a81564e26214eb9"
+  },
+  "C:\\genieops\\nurone\\src\\components\\layout\\index.ts": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "4e8855999656d2915af827ddac7a2161",
+    "semantic_hash": "4e8855999656d2915af827ddac7a2161"
+  },
+  "C:\\genieops\\nurone\\src\\components\\layout\\navbar.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "36bc33531c396039e0e85793c6c74a0a",
+    "semantic_hash": "36bc33531c396039e0e85793c6c74a0a"
+  },
+  "C:\\genieops\\nurone\\src\\components\\layout\\post-hero-transition.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "99e4e5b33c56dffc1602420432e6f028",
+    "semantic_hash": "99e4e5b33c56dffc1602420432e6f028"
+  },
+  "C:\\genieops\\nurone\\src\\components\\layout\\section-transition.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "627b4fc63bf288f428b2fb92a6a3a475",
+    "semantic_hash": "627b4fc63bf288f428b2fb92a6a3a475"
+  },
+  "C:\\genieops\\nurone\\src\\components\\layout\\section.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "477e88ce30843b585dc4c3117af35578",
+    "semantic_hash": "477e88ce30843b585dc4c3117af35578"
+  },
+  "C:\\genieops\\nurone\\src\\components\\layout\\set-navbar-height.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "9f21a36b69aec0523c6913d56a7cb869",
+    "semantic_hash": "9f21a36b69aec0523c6913d56a7cb869"
+  },
+  "C:\\genieops\\nurone\\src\\components\\motion\\count-up.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "b54efd01db2906babd5eff4ad36c39cc",
+    "semantic_hash": "b54efd01db2906babd5eff4ad36c39cc"
+  },
+  "C:\\genieops\\nurone\\src\\components\\motion\\index.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "ded2bbf7838604c94ee0554e8468d099",
+    "semantic_hash": "ded2bbf7838604c94ee0554e8468d099"
+  },
+  "C:\\genieops\\nurone\\src\\components\\motion\\reveal.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "d61143fe211d2416845f0480fea1b711",
+    "semantic_hash": "d61143fe211d2416845f0480fea1b711"
+  },
+  "C:\\genieops\\nurone\\src\\components\\motion\\typewriter.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "d3da69b930bc890df5fc194b53cc8040",
+    "semantic_hash": "d3da69b930bc890df5fc194b53cc8040"
+  },
+  "C:\\genieops\\nurone\\src\\components\\sections\\index.ts": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "e1d74af7673b812236b4be4f15986e9d",
+    "semantic_hash": "e1d74af7673b812236b4be4f15986e9d"
+  },
+  "C:\\genieops\\nurone\\src\\components\\sections\\case-studies\\index.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "d4e2ca6d8fce974e3a18ec4e08ae2481",
+    "semantic_hash": "d4e2ca6d8fce974e3a18ec4e08ae2481"
+  },
+  "C:\\genieops\\nurone\\src\\components\\sections\\doors\\client-wrapper.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "e6d8964beb8f9784d812b83a9687e50c",
+    "semantic_hash": "e6d8964beb8f9784d812b83a9687e50c"
+  },
+  "C:\\genieops\\nurone\\src\\components\\sections\\doors\\index.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "b01c5031d418def214b1a540eb74c314",
+    "semantic_hash": "b01c5031d418def214b1a540eb74c314"
+  },
+  "C:\\genieops\\nurone\\src\\components\\sections\\faq\\index.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "651540d0ea33be37a2ee3c8a6925de65",
+    "semantic_hash": "651540d0ea33be37a2ee3c8a6925de65"
+  },
+  "C:\\genieops\\nurone\\src\\components\\sections\\hero\\hero.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "3fb60ee12da2306bfaca5c4e89496476",
+    "semantic_hash": "3fb60ee12da2306bfaca5c4e89496476"
+  },
+  "C:\\genieops\\nurone\\src\\components\\sections\\hero\\index.ts": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "cd0052210f2319c66be9262ba2bbcde6",
+    "semantic_hash": "cd0052210f2319c66be9262ba2bbcde6"
+  },
+  "C:\\genieops\\nurone\\src\\components\\sections\\how-it-works\\index.tsx": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "9f992b7d45d1065da6f2f5849f764b5a",
+    "semantic_hash": "9f992b7d45d1065da6f2f5849f764b5a"
+  },
+  "C:\\genieops\\nurone\\src\\components\\sections\\ProblemSolution\\index.tsx": {
+    "mtime": 1780096394.758157,
+    "ast_hash": "d1849da88c51eac755275f978bec215c",
+    "semantic_hash": "d1849da88c51eac755275f978bec215c"
+  },
+  "C:\\genieops\\nurone\\src\\components\\sections\\testimonials\\index.tsx": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "5f69f298d7773be12768a7185e3a8f7e",
+    "semantic_hash": "5f69f298d7773be12768a7185e3a8f7e"
+  },
+  "C:\\genieops\\nurone\\src\\components\\sections\\unleash-your-dream\\index.tsx": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "ad1dadc3feac5d0d04344fb9ebc8437d",
+    "semantic_hash": "ad1dadc3feac5d0d04344fb9ebc8437d"
+  },
+  "C:\\genieops\\nurone\\src\\components\\sections\\unleash-your-dream\\unleash-button.tsx": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "b35e8f5fea76333e6d88ddad11cf0199",
+    "semantic_hash": "b35e8f5fea76333e6d88ddad11cf0199"
+  },
+  "C:\\genieops\\nurone\\src\\components\\sections\\why-us\\index.tsx": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "ea5221a98ea05387207fec9c474b51c2",
+    "semantic_hash": "ea5221a98ea05387207fec9c474b51c2"
+  },
+  "C:\\genieops\\nurone\\src\\components\\shared\\index.ts": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "b0febbcfea19d2021314201280456beb",
+    "semantic_hash": "b0febbcfea19d2021314201280456beb"
+  },
+  "C:\\genieops\\nurone\\src\\components\\shared\\logo.tsx": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "84463642d26541654966c55c4cf09470",
+    "semantic_hash": "84463642d26541654966c55c4cf09470"
+  },
+  "C:\\genieops\\nurone\\src\\components\\shared\\section-chip.tsx": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "aa2394760e4dca35035775ecf154d677",
+    "semantic_hash": "aa2394760e4dca35035775ecf154d677"
+  },
+  "C:\\genieops\\nurone\\src\\config\\navigation.ts": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "12d23300a4e845087eda0d57ea2f2f33",
+    "semantic_hash": "12d23300a4e845087eda0d57ea2f2f33"
+  },
+  "C:\\genieops\\nurone\\src\\config\\site.ts": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "f4012755b0a66ebc9d1c30397e1dc822",
+    "semantic_hash": "f4012755b0a66ebc9d1c30397e1dc822"
+  },
+  "C:\\genieops\\nurone\\src\\context\\contact-context.tsx": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "10cd2eb2b202b7e7aab7cc212d9f53c1",
+    "semantic_hash": "10cd2eb2b202b7e7aab7cc212d9f53c1"
+  },
+  "C:\\genieops\\nurone\\src\\context\\intro-context.tsx": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "7df744ea5203647a8ad172580a7d20c7",
+    "semantic_hash": "7df744ea5203647a8ad172580a7d20c7"
+  },
+  "C:\\genieops\\nurone\\src\\lib\\blog-data.ts": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "ec092b47ed33e93482fa422e5819ebe4",
+    "semantic_hash": "ec092b47ed33e93482fa422e5819ebe4"
+  },
+  "C:\\genieops\\nurone\\src\\lib\\constants.ts": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "efae362e6a0db9996c5cfe51fbd320d1",
+    "semantic_hash": "efae362e6a0db9996c5cfe51fbd320d1"
+  },
+  "C:\\genieops\\nurone\\src\\lib\\nav-scroll.ts": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "2c1025b7d286d2a22e9c58af05343306",
+    "semantic_hash": "2c1025b7d286d2a22e9c58af05343306"
+  },
+  "C:\\genieops\\nurone\\src\\lib\\utils.ts": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "1d8011eb18769078bf77502b220daa5e",
+    "semantic_hash": "1d8011eb18769078bf77502b220daa5e"
+  },
+  "C:\\genieops\\nurone\\src\\sanity\\env.ts": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "f5153e842bc4359b378abf51858a2c54",
+    "semantic_hash": "f5153e842bc4359b378abf51858a2c54"
+  },
+  "C:\\genieops\\nurone\\src\\sanity\\structure.ts": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "d0f7d573daa332136a6c4ab0593e6bcb",
+    "semantic_hash": "d0f7d573daa332136a6c4ab0593e6bcb"
+  },
+  "C:\\genieops\\nurone\\src\\sanity\\lib\\client.ts": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "7dec062dd238a0261f05ee46853602c2",
+    "semantic_hash": "7dec062dd238a0261f05ee46853602c2"
+  },
+  "C:\\genieops\\nurone\\src\\sanity\\lib\\image.ts": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "9b529cd011b929f78d6800dcc6976903",
+    "semantic_hash": "9b529cd011b929f78d6800dcc6976903"
+  },
+  "C:\\genieops\\nurone\\src\\sanity\\lib\\live.ts": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "f58bb3588372352c179bf16a5aeb7e47",
+    "semantic_hash": "f58bb3588372352c179bf16a5aeb7e47"
+  },
+  "C:\\genieops\\nurone\\src\\sanity\\schemaTypes\\authorType.ts": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "173b29cf4b6ea50a4cd3d7241a5b15ea",
+    "semantic_hash": "173b29cf4b6ea50a4cd3d7241a5b15ea"
+  },
+  "C:\\genieops\\nurone\\src\\sanity\\schemaTypes\\blockContentType.ts": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "2353e95d8e666f5845d8da41c2861b58",
+    "semantic_hash": "2353e95d8e666f5845d8da41c2861b58"
+  },
+  "C:\\genieops\\nurone\\src\\sanity\\schemaTypes\\categoryType.ts": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "9a6d2f793eaa46bfe8d4250aad1b63c0",
+    "semantic_hash": "9a6d2f793eaa46bfe8d4250aad1b63c0"
+  },
+  "C:\\genieops\\nurone\\src\\sanity\\schemaTypes\\index.ts": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "d3d3f907c8e6f1ff1fb408c135ecb300",
+    "semantic_hash": "d3d3f907c8e6f1ff1fb408c135ecb300"
+  },
+  "C:\\genieops\\nurone\\src\\sanity\\schemaTypes\\postType.ts": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "06270d4a84d1ce3f7a46ef8321512bd6",
+    "semantic_hash": "06270d4a84d1ce3f7a46ef8321512bd6"
+  },
+  "C:\\genieops\\nurone\\src\\types\\index.ts": {
+    "mtime": 1780096394.7740557,
+    "ast_hash": "6a4e8544e706114997252c759f441b17",
+    "semantic_hash": "6a4e8544e706114997252c759f441b17"
+  },
+  "C:\\genieops\\nurone\\.tmp_original_hiw.txt": {
+    "mtime": 1780096394.615024,
+    "ast_hash": "646c40b56385be6886047609028ffd46",
+    "semantic_hash": "646c40b56385be6886047609028ffd46"
+  },
+  "C:\\genieops\\nurone\\README.md": {
+    "mtime": 1780096394.615024,
+    "ast_hash": "9162add00befbcdb432430f405c4ad8d",
+    "semantic_hash": "9162add00befbcdb432430f405c4ad8d"
+  },
+  "C:\\genieops\\nurone\\design-system\\README.md": {
+    "mtime": 1780096394.615024,
+    "ast_hash": "0a0aead4f1d2f62d322c8880a02af2d7",
+    "semantic_hash": "0a0aead4f1d2f62d322c8880a02af2d7"
+  },
+  "C:\\genieops\\nurone\\public\\fonts\\PUT_FONT_HERE.txt": {
+    "mtime": 1780096394.6310146,
+    "ast_hash": "013ea0086c1d2d55142e4de407f1361d",
+    "semantic_hash": "013ea0086c1d2d55142e4de407f1361d"
+  },
+  "C:\\genieops\\nurone\\public\\img\\Frame 96926 (1).png": {
+    "mtime": 1780096394.6310146,
+    "ast_hash": "93546c15b6b610be726d9b9cf4ff91cc",
+    "semantic_hash": "93546c15b6b610be726d9b9cf4ff91cc"
+  },
+  "C:\\genieops\\nurone\\public\\img\\Frame 96926 (2).png": {
+    "mtime": 1780096394.6310146,
+    "ast_hash": "00c1bf195768ab34b14c2e809f34a15e",
+    "semantic_hash": "00c1bf195768ab34b14c2e809f34a15e"
+  },
+  "C:\\genieops\\nurone\\public\\img\\Frame 96926.png": {
+    "mtime": 1780096394.6310146,
+    "ast_hash": "77bde226656d1212fa67f5ff54a9ea07",
+    "semantic_hash": "77bde226656d1212fa67f5ff54a9ea07"
+  },
+  "C:\\genieops\\nurone\\public\\img\\Group 698 (1) 1 (1).png": {
+    "mtime": 1780096394.6310146,
+    "ast_hash": "ee59b8d38d0cc058ede58cc83aee68a2",
+    "semantic_hash": "ee59b8d38d0cc058ede58cc83aee68a2"
+  },
+  "C:\\genieops\\nurone\\public\\img\\person.png": {
+    "mtime": 1780096394.6310146,
+    "ast_hash": "9b9fc6637fc5b236f00f213df596dc76",
+    "semantic_hash": "9b9fc6637fc5b236f00f213df596dc76"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\ai_dev_lab_button.svg": {
+    "mtime": 1780096394.7463639,
+    "ast_hash": "8681ed1e9b45a9eb4035d5f33fec2fe1",
+    "semantic_hash": "8681ed1e9b45a9eb4035d5f33fec2fe1"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Arora_light.svg": {
+    "mtime": 1780096394.6310146,
+    "ast_hash": "be8eddf0c938f92d77e255fe61c04cd7",
+    "semantic_hash": "be8eddf0c938f92d77e255fe61c04cd7"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Author.svg": {
+    "mtime": 1780096394.6631858,
+    "ast_hash": "4b34fd71e99cd9a55f2800a8cc6d4c29",
+    "semantic_hash": "4b34fd71e99cd9a55f2800a8cc6d4c29"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\BlogArrow.svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "1f501e973ea297b1d6274526ab5a04d4",
+    "semantic_hash": "1f501e973ea297b1d6274526ab5a04d4"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Case studies bg.png": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "c71311a153ad50895d4c3341367407bd",
+    "semantic_hash": "c71311a153ad50895d4c3341367407bd"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Case studies bg.svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "9ab6b6b0bba04c7028895038ccb2a4cb",
+    "semantic_hash": "9ab6b6b0bba04c7028895038ccb2a4cb"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\CaseStudyBackGround.svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "9ab6b6b0bba04c7028895038ccb2a4cb",
+    "semantic_hash": "9ab6b6b0bba04c7028895038ccb2a4cb"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\CaseStudyBackGroundMobile.svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "60a4bb91b5a6d5b8536e6b1c671bc566",
+    "semantic_hash": "60a4bb91b5a6d5b8536e6b1c671bc566"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\case_study.svg": {
+    "mtime": 1780096394.7463639,
+    "ast_hash": "d578b34896c7322c38d5dd0d639c5d0b",
+    "semantic_hash": "d578b34896c7322c38d5dd0d639c5d0b"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\case_study_button.svg": {
+    "mtime": 1780096394.7463639,
+    "ast_hash": "0a38b56d67a39ca09e8eeaf74973915e",
+    "semantic_hash": "0a38b56d67a39ca09e8eeaf74973915e"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Checkbox.svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "69be9aea447144370f2071fd8b6750aa",
+    "semantic_hash": "69be9aea447144370f2071fd8b6750aa"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Continue On whatsapp Button .svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "4e8ae38a29ff10f7170e89e80ffe3660",
+    "semantic_hash": "4e8ae38a29ff10f7170e89e80ffe3660"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\CTA Next Button .svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "92983c341613df3fa523f04d34526629",
+    "semantic_hash": "92983c341613df3fa523f04d34526629"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\CTA_CheckBox.svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "98482b40b056453ac208b84e1158040a",
+    "semantic_hash": "98482b40b056453ac208b84e1158040a"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Custom Workflows.svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "54af859c6bcfd3c37727a5f870347dec",
+    "semantic_hash": "54af859c6bcfd3c37727a5f870347dec"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Door.svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "654a90a60ca8b285141e85307761b4f6",
+    "semantic_hash": "654a90a60ca8b285141e85307761b4f6"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Enhanced Collaboration .svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "4ce2c1038029b68d5b00b5f70dbe5504",
+    "semantic_hash": "4ce2c1038029b68d5b00b5f70dbe5504"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\enter_system_tag.svg": {
+    "mtime": 1780096394.7463639,
+    "ast_hash": "ca8b36bed0f1cd34a876e9c5ba04b711",
+    "semantic_hash": "ca8b36bed0f1cd34a876e9c5ba04b711"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\entre_system.svg": {
+    "mtime": 1780096394.7463639,
+    "ast_hash": "76e4d42257f62921574f882fdcb720a3",
+    "semantic_hash": "76e4d42257f62921574f882fdcb720a3"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\FAQ.svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "74ec38b02cf91645a216a754ff88601b",
+    "semantic_hash": "74ec38b02cf91645a216a754ff88601b"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Footer Shadow Bottom (1).svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "7fb512f043b6e528bc72a33759c181ef",
+    "semantic_hash": "7fb512f043b6e528bc72a33759c181ef"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Frame 96926 (1).svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "55d49a921ec7278c34a10c0e4f8d9471",
+    "semantic_hash": "55d49a921ec7278c34a10c0e4f8d9471"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Get in touch beam.svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "55d49a921ec7278c34a10c0e4f8d9471",
+    "semantic_hash": "55d49a921ec7278c34a10c0e4f8d9471"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\get_in_touch_button (2).svg": {
+    "mtime": 1780096394.7483659,
+    "ast_hash": "0d21027d5096f9f0d259fcbda15fa749",
+    "semantic_hash": "0d21027d5096f9f0d259fcbda15fa749"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\get_in_touch_button.svg": {
+    "mtime": 1780096394.7483659,
+    "ast_hash": "41b5c714a46e9d417757004183d0a67b",
+    "semantic_hash": "41b5c714a46e9d417757004183d0a67b"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\gradient-line.svg": {
+    "mtime": 1780096394.7483659,
+    "ast_hash": "74de6c595691419c407ab7176e56116d",
+    "semantic_hash": "74de6c595691419c407ab7176e56116d"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Hand_touch_logo.svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "7a495f05499c86db2abee10c6d6510f1",
+    "semantic_hash": "7a495f05499c86db2abee10c6d6510f1"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\how it works.svg": {
+    "mtime": 1780096394.7483659,
+    "ast_hash": "19b8a571e9ebc0c02d2d283669e1a67c",
+    "semantic_hash": "19b8a571e9ebc0c02d2d283669e1a67c"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\impact_ellipse.svg": {
+    "mtime": 1780096394.7483659,
+    "ast_hash": "0fdc7a9864178fd9167c2cdc4972bbd3",
+    "semantic_hash": "0fdc7a9864178fd9167c2cdc4972bbd3"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Increased Efficiency.svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "1f37a7ff28f6e563ae65a249a7afd348",
+    "semantic_hash": "1f37a7ff28f6e563ae65a249a7afd348"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Label - Email.svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "c3071303ee9ca219424a78dc56bc8a89",
+    "semantic_hash": "c3071303ee9ca219424a78dc56bc8a89"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Lab_station.svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "97fa727f9adc2c19565bd9b410d17384",
+    "semantic_hash": "97fa727f9adc2c19565bd9b410d17384"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\LandingPageAiDevLab.svg": {
+    "mtime": 1780096394.6785905,
+    "ast_hash": "69263a2e288cb2dae23d36f7e712868b",
+    "semantic_hash": "69263a2e288cb2dae23d36f7e712868b"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\learn_more_button.svg": {
+    "mtime": 1780096394.7483659,
+    "ast_hash": "465b8aef9f3c8d974bfc261344a6bc93",
+    "semantic_hash": "465b8aef9f3c8d974bfc261344a6bc93"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Light Beam (1).svg": {
+    "mtime": 1780096394.6958246,
+    "ast_hash": "1fadf4d74f155b4604813850d67b8c12",
+    "semantic_hash": "1fadf4d74f155b4604813850d67b8c12"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Light Beam (3).svg": {
+    "mtime": 1780096394.7104495,
+    "ast_hash": "33e87878f5656e232b8581b643c12968",
+    "semantic_hash": "33e87878f5656e232b8581b643c12968"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Light door left.svg": {
+    "mtime": 1780096394.7104495,
+    "ast_hash": "dd4c52716e574f491794f6337ec0df49",
+    "semantic_hash": "dd4c52716e574f491794f6337ec0df49"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Light door right.svg": {
+    "mtime": 1780096394.7187884,
+    "ast_hash": "83cf4a9fadad920a346090d89d422e8d",
+    "semantic_hash": "83cf4a9fadad920a346090d89d422e8d"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Menu Button.svg": {
+    "mtime": 1780096394.7187884,
+    "ast_hash": "3542df96549f97ea3c49c2f47e7976d8",
+    "semantic_hash": "3542df96549f97ea3c49c2f47e7976d8"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Mobile version -Get in touch .svg": {
+    "mtime": 1780096394.7187884,
+    "ast_hash": "c6fd5f2ffa7c6ff6908b170c23c79e04",
+    "semantic_hash": "c6fd5f2ffa7c6ff6908b170c23c79e04"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Next Arrow.svg": {
+    "mtime": 1780096394.7207909,
+    "ast_hash": "7cd756266bbfdb39b5439e8f21e5ef86",
+    "semantic_hash": "7cd756266bbfdb39b5439e8f21e5ef86"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\NURONE_footer.svg": {
+    "mtime": 1780096394.7207909,
+    "ast_hash": "a1e172d56f733deecbe046f530e4431e",
+    "semantic_hash": "a1e172d56f733deecbe046f530e4431e"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Nurone_logo.svg": {
+    "mtime": 1780096394.7207909,
+    "ast_hash": "e02d2dcdd576f12e5d434e60a0266b64",
+    "semantic_hash": "e02d2dcdd576f12e5d434e60a0266b64"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Nurone_logo_small.svg": {
+    "mtime": 1780096394.7207909,
+    "ast_hash": "68ba495b6108e62aad9bbb8bbac032a7",
+    "semantic_hash": "68ba495b6108e62aad9bbb8bbac032a7"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Phone.svg": {
+    "mtime": 1780096394.744361,
+    "ast_hash": "3942c80185b6241f9cce6c2d0fed8420",
+    "semantic_hash": "3942c80185b6241f9cce6c2d0fed8420"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\PlayButton.svg": {
+    "mtime": 1780096394.744361,
+    "ast_hash": "30545510431eb1385c6580363e969472",
+    "semantic_hash": "30545510431eb1385c6580363e969472"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\quote_marks.svg": {
+    "mtime": 1780096394.7483659,
+    "ast_hash": "419c3528606ac34c4386276be8054649",
+    "semantic_hash": "419c3528606ac34c4386276be8054649"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Scroll cases.svg": {
+    "mtime": 1780096394.744361,
+    "ast_hash": "ac819d67fd0d8a2c468feeb9b713981a",
+    "semantic_hash": "ac819d67fd0d8a2c468feeb9b713981a"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\sky_lights.svg": {
+    "mtime": 1780096394.7483659,
+    "ast_hash": "5cb2ad3091262e310cb832ab7e397693",
+    "semantic_hash": "5cb2ad3091262e310cb832ab7e397693"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Small screen Door Section Next Arrow Right Side.svg": {
+    "mtime": 1780096394.744361,
+    "ast_hash": "416596ffe27c8bc1c19e3dd235e36f09",
+    "semantic_hash": "416596ffe27c8bc1c19e3dd235e36f09"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\stars_texture.svg": {
+    "mtime": 1780096394.750368,
+    "ast_hash": "3b2db1326f717e0a5671f3924c56813e",
+    "semantic_hash": "3b2db1326f717e0a5671f3924c56813e"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\testimonials.svg": {
+    "mtime": 1780096394.7523699,
+    "ast_hash": "cea45e9099657b3670af0dff2e050be9",
+    "semantic_hash": "cea45e9099657b3670af0dff2e050be9"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Unleach Your dream .svg": {
+    "mtime": 1780096394.744361,
+    "ast_hash": "2b95c6ead59c882613a29227ec24f0fd",
+    "semantic_hash": "2b95c6ead59c882613a29227ec24f0fd"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Unleach Your dream mobile.svg": {
+    "mtime": 1780096394.7463639,
+    "ast_hash": "f795d40a774515081a9ad48ae457e8dd",
+    "semantic_hash": "f795d40a774515081a9ad48ae457e8dd"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\vector (6).png": {
+    "mtime": 1780096394.7523699,
+    "ast_hash": "b97645546e906c7219d13646c1341364",
+    "semantic_hash": "b97645546e906c7219d13646c1341364"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\why_us.svg": {
+    "mtime": 1780096394.7541122,
+    "ast_hash": "58f17c32e0929c55c3746a467221f436",
+    "semantic_hash": "58f17c32e0929c55c3746a467221f436"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Explore_AI\\Link - Explore on ChatGPT.svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "3da2f33bc3ec15ae0173d7bbfe83a2b3",
+    "semantic_hash": "3da2f33bc3ec15ae0173d7bbfe83a2b3"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Explore_AI\\Link - Explore on Claude.svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "d5eef8f59bf95d603a08862ad71a6f84",
+    "semantic_hash": "d5eef8f59bf95d603a08862ad71a6f84"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Explore_AI\\Link - Explore on Gemini.svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "55085c9e893b0345edb097f95985b83f",
+    "semantic_hash": "55085c9e893b0345edb097f95985b83f"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Explore_AI\\Link - Explore on Grok.svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "614159ac574b1af3b72ecdef4fee8f42",
+    "semantic_hash": "614159ac574b1af3b72ecdef4fee8f42"
+  },
+  "C:\\genieops\\nurone\\public\\svgs\\Explore_AI\\Link - Explore on Perplexity.svg": {
+    "mtime": 1780096394.6641922,
+    "ast_hash": "c882702455b45931025d69c3d6147cf9",
+    "semantic_hash": "c882702455b45931025d69c3d6147cf9"
+  }
+}

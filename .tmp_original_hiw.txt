@@ -1,0 +1,716 @@
+﻿"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
+import { TypingText } from "@/components/motion/typewriter";
+import { useContact } from "@/context/contact-context";
+import { GlassCard } from "@developer-hub/liquid-glass";
+import LaserFlowComponent from "@/components/laser-flow";
+
+type Step = {
+  num: string;
+  plain: string;
+  accent: string | null;
+  side: "left" | "right";
+  enter: number;
+  peak: number;
+  exit: number;
+  body: string;
+  highlight: string | null;
+};
+
+const STEPS: Step[] = [
+  {
+    num: "01",
+    plain: "Discover",
+    accent: "Opportunity",
+    side: "left",
+    enter: 0.02,
+    peak: 0.08,
+    exit: 0.16,
+    body: "We start by learning the product, users, and constraints to find the highest-impact opportunities.",
+    highlight: null,
+  },
+  {
+    num: "02",
+    plain: "Define the",
+    accent: "Scope",
+    side: "right",
+    enter: 0.18,
+    peak: 0.26,
+    exit: 0.33,
+    body: "If you know exactly what you want built, we define the scope, lock timeline and price, and deliver to a clear outcome ÔÇö even if we underestimate. If you need ongoing execution, we assemble a fractional team that can build, fix, and scale without hiring, HR, or long-term commitments.",
+    highlight: null,
+  },
+  {
+    num: "03",
+    plain: "Build with",
+    accent: "Visibility",
+    side: "right",
+    enter: 0.35,
+    peak: 0.41,
+    exit: 0.5,
+    body: "Work runs in a steady rhythm. Every week, you see what was done, what's next, and what's blocked. Bi-weekly calls keep progress aligned. You always know who's working, on what, and why ÔÇö",
+    highlight: "no black boxes, no blind trust.",
+  },
+  {
+    num: "04",
+    plain: "Guarantees &",
+    accent: "Accountability",
+    side: "left",
+    enter: 0.52,
+    peak: 0.58,
+    exit: 0.67,
+    body: "If we underestimate, we finish the work. If a team member isn't the right fit, we replace them. You own the code from day one, and you can exit anytime with everything in hand.",
+    highlight: "Accountability isn't promised ÔÇö it's built into the system.",
+  },
+  {
+    num: "05",
+    plain: "Scale or",
+    accent: "Exit Cleanly",
+    side: "right",
+    enter: 0.69,
+    peak: 0.75,
+    exit: 0.84,
+    body: "Continue, scale the team, or stop ÔÇö no pressure, no dependency, no cleanup phase. If the foundations are solid,",
+    highlight: "scaling becomes optional, not forced.",
+  },
+];
+
+function StepCard({
+  step,
+  scrollYProgress,
+}: {
+  step: Step;
+  scrollYProgress: MotionValue<number>;
+}) {
+  const exitEnd = Math.min(step.exit + 0.06, 0.99);
+
+  const opacity = useTransform(
+    scrollYProgress,
+    [step.enter, step.peak, step.exit, exitEnd],
+    [0, 1, 1, 0],
+  );
+
+  const y = useTransform(scrollYProgress, [step.enter, step.peak], [16, 0]);
+
+  const isRight = step.side === "right";
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: "50%",
+        ...(isRight
+          ? { left: "calc(50% + 140px)" }
+          : { right: "calc(50% + 140px)" }),
+        transform: "translateY(-50%)",
+        maxWidth: "320px",
+        zIndex: 20,
+        pointerEvents: "none",
+        overflow: "visible",
+      }}
+    >
+      <motion.div style={{ opacity, y }}>
+        <h3
+          style={{
+            display: "flex",
+            alignItems: "baseline",
+            gap: "10px",
+            marginBottom: "14px",
+          }}
+        >
+          <span
+            style={{
+              background: "linear-gradient(90deg, #FFFFFF 0%, #557BFF 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+              display: "inline-flex",
+              alignItems: "baseline",
+              gap: "8px",
+            }}
+          >
+            <span
+              style={{
+                fontFamily: "Poppins,sans-serif",
+                fontWeight: 600,
+                fontSize: "clamp(24px, 3.5vw, 38px)",
+                letterSpacing: "0.04em",
+                textTransform: "none",
+                flexShrink: 0,
+              }}
+            >
+              {step.num}.
+            </span>
+            <span
+              style={{
+                fontFamily: "Poppins,sans-serif",
+                fontWeight: 400,
+                fontSize: "clamp(24px, 3.5vw, 38px)",
+                lineHeight: 1.1,
+                letterSpacing: "-0.03em",
+              }}
+            >
+              {step.plain}{" "}
+              {step.accent && (
+                <span
+                  style={{
+                    fontFamily: '"MGN Humble",Georgia,serif',
+                    fontStyle: "italic",
+                  }}
+                >
+                  {step.accent}
+                </span>
+              )}
+            </span>
+          </span>
+        </h3>
+
+        <p
+          style={{
+            fontFamily: "DM Sans,sans-serif",
+            fontWeight: 400,
+            fontSize: "clamp(13px, 1.5vw, 15px)",
+            lineHeight: "1.7",
+            color: "rgba(180,192,225,0.82)",
+            maxWidth: "300px",
+          }}
+        >
+          {step.body}{" "}
+          {step.highlight && (
+            <span style={{ color: "rgba(210,220,255,0.95)", fontWeight: 500 }}>
+              {step.highlight}
+            </span>
+          )}
+        </p>
+      </motion.div>
+    </div>
+  );
+}
+
+export function HowItWorksSection() {
+  const [firstDone, setFirstDone] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const { openContact } = useContact();
+  const [viewportWidth, setViewportWidth] = useState(0);
+
+  useEffect(() => {
+    const onResize = () => setViewportWidth(window.innerWidth);
+    onResize();
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"],
+  });
+
+  const BEAM_REVEAL_END = 0.95;
+  const beamMask = useTransform(
+    scrollYProgress,
+    [0, BEAM_REVEAL_END],
+    [
+      "linear-gradient(to bottom, black 0%, black 0%, transparent 2%)",
+      "linear-gradient(to bottom, black 0%, black 90%, transparent 100%)",
+    ],
+  );
+
+  const beamOpacity = useTransform(scrollYProgress, [0, 0.06, 1], [0, 1, 1]);
+  const glowOpacity = useTransform(scrollYProgress, [0, 1], [0.1, 0.85]);
+  const starsOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.08, 1],
+    [0, 0.5, 0.5],
+  );
+
+  const headingOpacity = useTransform(scrollYProgress, [0, 0.09], [1, 0]);
+  const headingY = useTransform(scrollYProgress, [0, 0.09], [0, -50]);
+
+  const ctaOpacity = useTransform(scrollYProgress, [0.86, 0.88], [0, 1]);
+  const ctaMarginTop = useTransform(
+    scrollYProgress,
+    [0.87, 0.93],
+    ["40px", "0px"],
+  );
+
+  const TUNE = {
+    headingPaddingTop: "36px",
+    headingChipWidth: "180px",
+    headingChipHeight: "71px",
+    ctaSvgWidth: "280px",
+    ctaSvgHeight: "89px",
+  };
+
+  if (viewportWidth > 0 && viewportWidth < 768) {
+    return (
+      <section
+        id="how-it-works"
+        ref={sectionRef}
+        style={{
+          width: "100%",
+          background: "#000000",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "stretch",
+          padding: "48px 0 72px",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            textAlign: "center",
+            padding: "0 20px",
+            marginBottom: "36px",
+          }}
+        >
+          <img
+            src="/svgs/how%20it%20works.svg"
+            alt="How it works"
+            loading="lazy"
+            style={{
+              width: "clamp(140px, 38vw, 190px)",
+              height: "auto",
+              objectFit: "contain",
+              marginBottom: "14px",
+            }}
+          />
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "baseline",
+              justifyContent: "center",
+              gap: "0 10px",
+            }}
+          >
+            <span
+              className="whyus-gradient-left"
+              style={{
+                fontFamily: "Poppins,sans-serif",
+                fontWeight: 400,
+                fontSize: "clamp(34px, 9vw, 44px)",
+                lineHeight: 1.15,
+              }}
+            >
+              A Clear
+            </span>
+            <span
+              className="whyus-gradient-right"
+              style={{
+                fontFamily: '"MGN Humble",Georgia,serif',
+                fontWeight: 400,
+                fontSize: "clamp(34px, 9vw, 44px)",
+                lineHeight: 1.15,
+              }}
+            >
+              Process
+            </span>
+          </div>
+          <p
+            style={{
+              fontFamily: "DM Sans,sans-serif",
+              fontWeight: 400,
+              fontSize: "clamp(13px, 3.5vw, 15px)",
+              lineHeight: "1.6",
+              color: "rgba(213,219,230,0.55)",
+              marginTop: "10px",
+              maxWidth: "90vw",
+            }}
+          >
+            This is exactly how working with NURONE works
+          </p>
+        </div>
+
+        <div
+          style={{ display: "flex", flexDirection: "column", width: "100%" }}
+        >
+          {STEPS.map((step, idx) => (
+            <div
+              key={step.num}
+              style={{
+                width: "100%",
+                padding: "28px 20px",
+                borderTop:
+                  idx === 0 ? "1px solid rgba(85,123,255,0.15)" : "none",
+                borderBottom: "1px solid rgba(85,123,255,0.15)",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "baseline",
+                  gap: "12px",
+                  marginBottom: "10px",
+                }}
+              >
+                <h3
+                  style={{
+                    display: "flex",
+                    alignItems: "baseline",
+                    gap: "8px",
+                    margin: 0,
+                  }}
+                >
+                  <span
+                    style={{
+                      background:
+                        "linear-gradient(90deg, #FFFFFF 0%, #557BFF 100%)",
+                      WebkitBackgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                      backgroundClip: "text",
+                      display: "inline-flex",
+                      alignItems: "baseline",
+                      gap: "8px",
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontFamily: "Poppins,sans-serif",
+                        fontWeight: 600,
+                        fontSize: "28px",
+                        letterSpacing: "0.02em",
+                        textTransform: "none",
+                        flexShrink: 0,
+                      }}
+                    >
+                      {step.num}.
+                    </span>
+                    <span
+                      style={{
+                        fontFamily: "Poppins,sans-serif",
+                        fontWeight: 400,
+                        fontSize: "28px",
+                        lineHeight: 1.15,
+                        letterSpacing: "-0.03em",
+                      }}
+                    >
+                      {step.plain}{" "}
+                      {step.accent && (
+                        <span
+                          style={{
+                            fontFamily: '"MGN Humble",Georgia,serif',
+                            fontStyle: "italic",
+                          }}
+                        >
+                          {step.accent}
+                        </span>
+                      )}
+                    </span>
+                  </span>
+                </h3>
+              </div>
+
+              <p
+                style={{
+                  fontFamily: "DM Sans,sans-serif",
+                  fontWeight: 400,
+                  fontSize: "14px",
+                  lineHeight: "1.72",
+                  color: "#969696",
+                  margin: 0,
+                }}
+              >
+                {step.body}{" "}
+                {step.highlight && (
+                  <span style={{ color: "#969696", fontWeight: 500 }}>
+                    {step.highlight}
+                  </span>
+                )}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            padding: "0 20px",
+            marginTop: "48px",
+          }}
+        >
+          <button
+            type="button"
+            onClick={openContact}
+            aria-label="Get in touch"
+            style={{
+              position: "relative",
+              background: "none",
+              border: "none",
+              padding: 0,
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <img
+              src="/svgs/Mobile%20version%20-Get%20in%20touch%20.svg"
+              alt="Get in touch"
+              width="100%"
+              height="100%"
+              style={{ display: "block" }}
+            />
+          </button>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section
+      id="how-it-works"
+      ref={sectionRef}
+      className="relative w-full bg-black"
+      style={{ height: "1000vh" }}
+    >
+      <div className="sticky top-0 h-screen overflow-hidden">
+        <div className="relative h-full w-full">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60vw_55vh_at_50%_34%,rgba(64,107,254,0.13),transparent_72%)]"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 z-20 h-20"
+            style={{
+              background:
+                "linear-gradient(to bottom,#000000 0%,transparent 100%)",
+            }}
+          />
+
+          <motion.div
+            style={{
+              opacity: headingOpacity,
+              y: headingY,
+              position: "relative",
+              zIndex: 20,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              paddingTop: TUNE.headingPaddingTop,
+            }}
+          >
+            <img
+              src="/svgs/how%20it%20works.svg"
+              alt="How it works"
+              loading="lazy"
+              style={{
+                width: TUNE.headingChipWidth,
+                height: TUNE.headingChipHeight,
+                objectFit: "contain",
+              }}
+            />
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "0 10px",
+                marginTop: "20px",
+              }}
+            >
+              <TypingText
+                text="A Clear"
+                className="whyus-gradient-left"
+                style={{
+                  fontFamily: "Poppins,sans-serif",
+                  fontWeight: 400,
+                  fontSize: "44px",
+                  lineHeight: "52.8px",
+                  letterSpacing: 0,
+                  textAlign: "center",
+                }}
+                speed={45}
+                showCursor={!firstDone}
+                onDone={() => setFirstDone(true)}
+              />
+              <TypingText
+                text="Process"
+                className="whyus-gradient-right"
+                style={{
+                  fontFamily: '"MGN Humble",Georgia,serif',
+                  fontWeight: 400,
+                  fontSize: "44px",
+                  lineHeight: "52.8px",
+                  letterSpacing: 0,
+                  textAlign: "center",
+                }}
+                speed={45}
+                active={firstDone}
+                showCursor={true}
+              />
+            </div>
+            <p
+              style={{
+                fontFamily: "DM Sans,sans-serif",
+                fontWeight: 400,
+                fontSize: "15px",
+                lineHeight: "1.6",
+                letterSpacing: "-0.02em",
+                color: "rgba(213,219,230,0.60)",
+                textAlign: "center",
+                maxWidth: "400px",
+                margin: "10px 0 0",
+              }}
+            >
+              <TypingText
+                text="This is exactly how working with NURONE works"
+                active={firstDone}
+                delay={45 * 7 + 80}
+                speed={30}
+                showCursor={true}
+              />
+            </p>
+          </motion.div>
+
+          <motion.div
+            aria-hidden
+            style={{ opacity: beamOpacity }}
+            className="absolute inset-0 pointer-events-none"
+          >
+            <motion.div
+              style={{ opacity: glowOpacity }}
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_100%_at_50%_0%,rgba(85,123,255,0.28),rgba(64,107,254,0.06)_55%,transparent_80%)] blur-2xl"
+            />
+            <motion.div
+              style={{
+                WebkitMaskImage: beamMask,
+                maskImage: beamMask,
+                position: "absolute",
+                inset: 0,
+                pointerEvents: "none",
+              }}
+            >
+              <motion.div
+                aria-hidden
+                style={{
+                  opacity: starsOpacity,
+                  position: "absolute",
+                  inset: 0,
+                  backgroundImage: "url(/svgs/stars_texture.svg)",
+                  backgroundSize: "cover",
+                  backgroundPosition: "center top",
+                  pointerEvents: "none",
+                  zIndex: 1,
+                }}
+              />
+              <div
+                aria-hidden
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  width: "100%",
+                  height: "100%",
+                  mixBlendMode: "screen",
+                  pointerEvents: "none",
+                  zIndex: 2,
+                }}
+              >
+                <LaserFlowComponent
+                  color="#4B73FF"
+                  horizontalBeamOffset={0.0}
+                  verticalBeamOffset={-0.3}
+                  wispDensity={1.5}
+                  flowSpeed={0.35}
+                  verticalSizing={4.5}
+                  horizontalSizing={0.55}
+                  fogIntensity={0.6}
+                  wispIntensity={7.0}
+                  flowStrength={0.3}
+                  decay={1.0}
+                  falloffStart={1.8}
+                  mouseTiltStrength={0.0}
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+
+          {STEPS.map((step) => (
+            <StepCard
+              key={step.num}
+              step={step}
+              scrollYProgress={scrollYProgress}
+            />
+          ))}
+
+          <div
+            style={{
+              position: "absolute",
+              top: "82%",
+              left: "50%",
+              transform: "translate(-50%, -50%)",
+              zIndex: 30,
+            }}
+          >
+            <motion.div
+              style={{ opacity: ctaOpacity, marginTop: ctaMarginTop }}
+            >
+              <button
+                type="button"
+                onClick={openContact}
+                aria-label="Get in touch"
+                style={{
+                  position: "relative",
+                  background: "none",
+                  border: "none",
+                  padding: 0,
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  width: "271px",
+                  height: "72px",
+                }}
+              >
+                <div className="absolute inset-0 z-0 flex overflow-hidden rounded-[8px] [&_div]:w-full [&_div]:h-full [&_.glass]:!shadow-none [&_.glass]:!flex">
+                  <GlassCard
+                    cornerRadius={8}
+                    displacementScale={100}
+                    blurAmount={0}
+                  >
+                    <div style={{ width: "100%", height: "100%" }} />
+                  </GlassCard>
+                </div>
+                <div
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    zIndex: 10,
+                    width: "100%",
+                    height: "100%",
+                    borderRadius: "8px",
+                    background: "#00000000",
+                    boxShadow: "1px -2px 11.5px 0px #FFFFFF7D inset",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "#FFFFFF",
+                    fontFamily: "Poppins, sans-serif",
+                    fontWeight: 500,
+                    fontSize: "24px",
+                    lineHeight: "140%",
+                    letterSpacing: "0%",
+                    textAlign: "center",
+                  }}
+                >
+                  Get in touch
+                </div>
+              </button>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

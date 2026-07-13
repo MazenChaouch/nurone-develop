@@ -1,0 +1,473 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── MGN Humble — place MGNHumble.woff2 in public/fonts/ ─────────────────── */
+@font-face {
+  font-family: "MGN Humble";
+  src: url("/fonts/MGN Humble.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "InterTight";
+  src: url("/fonts/InterTight-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Nurone Design System — Tailwind v4 Theme ────────────────────────────── */
+@theme {
+  /* Fonts */
+  --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-humble: "MGN Humble", "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+
+  /* Brand — Electric Blue */
+  --color-brand-50: #EEF2FF;
+  --color-brand-100: #E0E7FF;
+  --color-brand-200: #C7D2FE;
+  --color-brand-300: #A5B4FC;
+  --color-brand-400: #818CF8;
+  --color-brand-500: #557BFF;
+  --color-brand-600: #406BFE;
+  --color-brand-700: #3B5CE8;
+  --color-brand-800: #2D47C4;
+  --color-brand-900: #1E309A;
+  --color-brand-950: #0F1B6B;
+
+  /* Background surfaces */
+  --color-bg-base: #05050D;
+  --color-bg-surface: #0A0A18;
+  --color-bg-elevated: #0F0F22;
+  --color-bg-overlay: #12122A;
+
+  /* Neutral */
+  --color-neutral-0: #FFFFFF;
+  --color-neutral-50: #F8F8FC;
+  --color-neutral-100: #EDEDF5;
+  --color-neutral-200: #D8D8E8;
+  --color-neutral-300: #B8B8CC;
+  --color-neutral-400: #8E8EA0;
+  --color-neutral-500: #6A6A80;
+  --color-neutral-600: #4A4A60;
+  --color-neutral-700: #2E2E44;
+  --color-neutral-800: #1C1C2E;
+  --color-neutral-900: #0F0F1E;
+  --color-neutral-950: #07070F;
+
+  /* Semantic */
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+
+  /* Font sizes */
+  --text-2xs: 0.625rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+  --text-7xl: 4.5rem;
+  --text-8xl: 6rem;
+
+  /* Border radii */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+  --radius-4xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows (Figma-extracted) */
+  --shadow-glass-blue: inset 1px -2px 11.5px 0px rgba(64, 107, 254, 0.49);
+  --shadow-glass-white: inset 1px -2px 11.5px 0px rgba(255, 255, 255, 0.49);
+  --shadow-glass-subtle: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.08);
+  --shadow-glow-blue: 0 0 40px 0px rgba(64, 107, 254, 0.35);
+  --shadow-glow-blue-lg: 0 0 80px 0px rgba(64, 107, 254, 0.25);
+  --shadow-glow-blue-sm: 0 0 20px 0px rgba(64, 107, 254, 0.45);
+  --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 4px 24px 0 rgba(0, 0, 0, 0.55);
+  --shadow-card-hover: 0 0 0 1px rgba(85, 123, 255, 0.30), 0 8px 32px 0 rgba(64, 107, 254, 0.20);
+
+  /* Spacing extras */
+  --spacing-section-sm: 4rem;
+  --spacing-section-md: 6rem;
+  --spacing-section-lg: 8rem;
+  --spacing-section-xl: 10rem;
+
+  /* Max widths */
+  --width-content: 1280px;
+  --width-narrow: 768px;
+  --width-wide: 1440px;
+
+  /* Motion durations */
+  --duration-xfast: 80ms;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-moderate: 350ms;
+  --duration-slow: 500ms;
+
+  /* Custom easing */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.45, 0, 0.15, 1);
+  --ease-gentle: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Animations */
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.35s cubic-bezier(0, 0, 0.2, 1) both;
+  --animate-glow-pulse: glow-pulse 4s ease-in-out infinite;
+  --animate-beam-pulse: beam-pulse 3s ease-in-out infinite;
+  --animate-shimmer: shimmer 3s linear infinite;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-spin-slow: spin-slow 8s linear infinite;
+
+  /* Keyframes */
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes glow-pulse {
+
+    0%,
+    100% {
+      opacity: 0.30;
+    }
+
+    50% {
+      opacity: 0.65;
+    }
+  }
+
+  @keyframes beam-pulse {
+
+    0%,
+    100% {
+      opacity: 0.40;
+      transform: scaleY(0.96);
+    }
+
+    50% {
+      opacity: 0.80;
+      transform: scaleY(1.02);
+    }
+  }
+
+  @keyframes shimmer {
+    from {
+      background-position: 200% center;
+    }
+
+    to {
+      background-position: -200% center;
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes spin-slow {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes typing-cursor-blink {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-poppins);
+  --font-body: var(--font-dm-sans);
+  --font-humble: "MGN Humble", "Playfair Display", Georgia, serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-bg-dark: var(----bg-dark);
+  --color-color-foreground: var(----color-foreground);
+}
+
+/* ─── Nurone — dark-only theme ──────────────────────────────────────────────── */
+:root {
+  color-scheme: dark;
+  --radius: 0.5rem;
+
+  /* Shadcn semantic tokens — Nurone dark palette */
+  --background: #000000;
+  --foreground: #FFFFFF;
+  --card: #0A0A18;
+  --card-foreground: #FFFFFF;
+  --popover: #0F0F22;
+  --popover-foreground: #FFFFFF;
+  --primary: #557BFF;
+  --primary-foreground: #FFFFFF;
+  --secondary: #0F0F22;
+  --secondary-foreground: rgba(255, 255, 255, 0.70);
+  --muted: #1C1C2E;
+  --muted-foreground: rgba(255, 255, 255, 0.45);
+  --accent: #12122A;
+  --accent-foreground: #FFFFFF;
+  --destructive: #EF4444;
+  --border: rgba(255, 255, 255, 0.10);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: #557BFF;
+
+  --chart-1: #557BFF;
+  --chart-2: #22C55E;
+  --chart-3: #F59E0B;
+  --chart-4: #A5B4FC;
+  --chart-5: #818CF8;
+
+  --sidebar: #0A0A18;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-primary: #557BFF;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #12122A;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: #557BFF;
+  --bg-dark: #000000;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    border-width: 0;
+    outline-width: 0;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+  }
+
+  /* Scrollbar — hidden by default; shown via .is-scrolling class added by JS */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #05050D;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(85, 123, 255, 0);
+    border-radius: 9999px;
+    transition: background 0.4s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(85, 123, 255, 0.55);
+  }
+
+  /* Firefox */
+  html {
+    scrollbar-width: none;
+  }
+
+  html.is-scrolling {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(85, 123, 255, 0.30) #05050D;
+  }
+
+  /* WebKit show */
+  html.is-scrolling ::-webkit-scrollbar-thumb {
+    background: rgba(85, 123, 255, 0.30);
+  }
+}
+
+/* ─── Gradient text utilities (defined in CSS to avoid SSR hydration mismatch) ── */
+@layer utilities {
+
+  /* LightRays WebGL container */
+  .light-rays-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .text-gradient-radial {
+    background: radial-gradient(ellipse at 50% 10%, #ffffff 10%, #557BFF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Pain section — word colour animation:
+     newly revealed word starts at #6386FF, sweeps to #FFFFFF as scroll advances */
+  @keyframes pain-word-enter {
+    from {
+      background-position: 0% 50%;
+    }
+
+    to {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Fallback class — kept for reference, not used by active words */
+  .pain-text-gradient {
+    background: #FFFFFF;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Why-us headline — "That's where": gray-white → blue */
+  .whyus-gradient-left {
+    background: linear-gradient(96.64deg, #D5DBE6 51.66%, #557BFF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Why-us headline — "we come in": light blue → brand blue */
+  .whyus-gradient-right {
+    background: linear-gradient(90deg, #7F9CFF 0%, #557BFF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Card title gradient — white → brand blue */
+  .gradient-title {
+    background: linear-gradient(96.64deg, #D5DBE6 51.66%, #557BFF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Doors section — entrance title: white → brand-blue diagonal */
+  .doors-title-gradient {
+    background: linear-gradient(117.25deg, #FFFFFF 0%, #557BFF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Doors section — Foundation title: radial blue → white */
+  .doors-foundation-gradient {
+    background: radial-gradient(50% 50% at 50% 50%, #557BFF 0%, #FFFFFF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Why-us feature card — static */
+  /* Why-us stat number — white → brand-blue gradient */
+  .stat-number-gradient {
+    background: linear-gradient(117.25deg, #FFFFFF 0%, #557BFF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Hero stars texture — mask fades out toward the bottom.
+     Defined in CSS (not inline style) to prevent SSR/client WebkitMaskImage hydration mismatch. */
+  .hero-stars-mask {
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.8) 50%, rgba(0, 0, 0, 0.2) 80%, rgba(0, 0, 0, 0) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.8) 50%, rgba(0, 0, 0, 0.2) 80%, rgba(0, 0, 0, 0) 100%);
+  }
+
+  /* ProblemSolution focal text gradient — prevents React style conflicts */
+  .focal-text-gradient {
+    background-image: radial-gradient(50% 50% at 50% 50%, #FFFFFF 0%, #6386FF 100%);
+    background-attachment: fixed;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
