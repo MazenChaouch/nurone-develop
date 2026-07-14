@@ -64,32 +64,16 @@ export function Navbar({ alwaysVisible = false }: NavbarProps) {
     const isAnchor = item.href.startsWith("#");
     const isPageLink = item.href.startsWith("/");
 
-    const baseButtonStyle = mobile
-      ? "px-4 py-3 rounded-xl text-sm text-[rgba(255,255,255,0.70)] hover:text-white hover:bg-[rgba(255,255,255,0.05)] transition-all text-left w-full"
-      : "opacity-80 hover:opacity-100 transition-opacity";
-
-    const inlineStyle = mobile
-      ? undefined
-      : {
-        fontFamily: "Poppins, sans-serif",
-        fontWeight: 400,
-        fontSize: "16px",
-        lineHeight: "140%",
-        letterSpacing: "0",
-        color: "var(--White, #FFF)",
-        background: "none",
-        border: "none",
-        cursor: "pointer",
-        whiteSpace: "nowrap" as const,
-      };
+    const baseButtonClass = mobile
+      ? "nav-link-mobile"
+      : "nav-link-desktop";
 
     if (isPageLink) {
       return (
         <Link
           href={item.href}
           onClick={onNavigate}
-          style={inlineStyle}
-          className={baseButtonStyle}
+          className={baseButtonClass}
         >
           {item.label}
         </Link>
@@ -104,8 +88,7 @@ export function Navbar({ alwaysVisible = false }: NavbarProps) {
             smoothScrollTo(item.href);
             onNavigate?.();
           }}
-          style={inlineStyle}
-          className={baseButtonStyle}
+          className={baseButtonClass}
         >
           {item.label}
         </button>
@@ -120,8 +103,7 @@ export function Navbar({ alwaysVisible = false }: NavbarProps) {
           beginNavScroll(1800);
           onNavigate?.();
         }}
-        style={inlineStyle}
-        className={baseButtonStyle}
+        className={baseButtonClass}
       >
         {item.label}
       </Link>
@@ -130,51 +112,18 @@ export function Navbar({ alwaysVisible = false }: NavbarProps) {
 
   return (
     <header className={`fixed top-0 inset-x-0 z-30 flex justify-center pt-8 overflow-hidden ${isMobile && open ? "px-0" : "px-4"}`}>
-      <style>{ctaStyles}</style>
+      <style>{glassNavStyles}</style>
       <nav
         className={cn(
-          "group/navbar relative overflow-hidden transition-[all] duration-300 ease-out",
+          "glass-nav group/navbar relative overflow-hidden transition-all duration-300 ease-out",
           open && isMobile ? "w-[343px]" : "w-full",
         )}
         style={{
           width: isMobile && open ? "343px" : undefined,
           maxWidth: open && isMobile ? "343px" : (isMobile ? "343px" : "1090px"),
           height: open ? (isMobile ? "430px" : "450px") : (isMobile ? "63px" : "60px"),
-          borderRadius: "10px",
-          border: "1px solid rgba(255, 255, 255, 0.12)",
-          background: "rgba(255, 255, 255, 0.04)",
-          backdropFilter: "blur(2px)",
-          WebkitBackdropFilter: "blur(2px)",
-          boxShadow: isMobile && open
-            ? "none"
-            : "0px 4px 17.2px 0px #466FFF inset, 0px 2px 0px 0px #FFFFFF1A inset",
         }}
       >
-        {/* ─────────────────────────────────────────────────────────────────────
-            Shared Glass Background (Desktop & Mobile)
-        ───────────────────────────────────────────────────────────────────── */}
-        <div className="absolute inset-0 z-0 pointer-events-none">
-        </div>
-
-        <div
-          aria-hidden
-          className={cn(
-            "navbar-polar pointer-events-none absolute inset-[-1px] rounded-[10px]",
-            open && isMobile && "navbar-polar--active",
-          )}
-        />
-
-        {/* Inset shadows overlay — desktop only */}
-        {(!isMobile || !open) && (
-          <div
-            className="absolute inset-0 rounded-[10px] pointer-events-none z-10"
-            style={{
-              boxShadow:
-                "0px 4px 17.2px 0px #466FFF inset, 0px 2px 0px 0px #FFFFFF1A inset",
-            }}
-          />
-        )}
-
         {/* Foreground content */}
         <div className="relative z-20 w-full h-full pointer-events-none flex flex-col">
           <div
@@ -202,7 +151,7 @@ export function Navbar({ alwaysVisible = false }: NavbarProps) {
               />
             </Link>
 
-            <ul className="hidden md:flex items-center gap-[25px] pointer-events-auto">
+            <ul className="hidden md:flex items-center gap-[6px] pointer-events-auto">
               {mainNav.map((item) => (
                 <li key={item.href}>{renderNavItem(item)}</li>
               ))}
@@ -212,43 +161,9 @@ export function Navbar({ alwaysVisible = false }: NavbarProps) {
               <button
                 onClick={openContact}
                 aria-label="Get in touch"
-                className="cta-btn"
+                className="cta-btn-glass"
               >
-                <div className="cta-sweep">
-                  <span />
-                  <span />
-                </div>
-
-                <span
-                  aria-hidden
-                  style={{
-                    position: "absolute",
-                    left: 6,
-                    top: 4,
-                    width: "50px",
-                    height: "16px",
-                    borderRadius: "50%",
-                    background: "rgba(255,255,255,0.18)",
-                    filter: "blur(2px)",
-                    pointerEvents: "none",
-                    zIndex: 2,
-                  }}
-                />
-
-                <div className="cta-glow">
-                  <svg viewBox="0 0 180 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <g filter="url(#ctaGlowFilter)" style={{ mixBlendMode: "plus-lighter" }}>
-                      <ellipse cx="90" cy="20" rx="60" ry="5" fill="#1746EA" />
-                    </g>
-                    <defs>
-                      <filter id="ctaGlowFilter" x="0" y="0" width="180" height="40" colorInterpolationFilters="sRGB">
-                        <feGaussianBlur stdDeviation="9" />
-                      </filter>
-                    </defs>
-                  </svg>
-                </div>
-
-                <span className="cta-btn-text">Get in Touch</span>
+                <span className="cta-btn-glass-text">Get in Touch</span>
               </button>
             </div>
 
@@ -259,7 +174,7 @@ export function Navbar({ alwaysVisible = false }: NavbarProps) {
               style={{ background: "none", border: "none", cursor: "pointer" }}
             >
               <div style={{
-                transform: open ? "scale(0.85)" : "scale(0.85)",
+                transform: "scale(0.85)",
                 transformOrigin: "right center"
               }}>
                 <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -273,7 +188,7 @@ export function Navbar({ alwaysVisible = false }: NavbarProps) {
 
           {open && (
             <div className="md:hidden flex flex-col flex-1 pointer-events-auto">
-              {/* Links — left edge of text at 28.58px from card edge */}
+              {/* Links */}
               <div className="flex flex-col" style={{ gap: "25px", paddingTop: "39.54px", paddingLeft: "28.58px" }}>
                 {[
                   { label: "Labs", href: "/labs/foundation" },
@@ -282,22 +197,6 @@ export function Navbar({ alwaysVisible = false }: NavbarProps) {
                   { label: "Case Studies", href: "/case-studies" },
                   { label: "FAQ", href: "#faq" },
                 ].map((item) => {
-                  const expandedLinkStyle: React.CSSProperties = {
-                    fontFamily: "Poppins, sans-serif",
-                    fontWeight: 400,
-                    fontSize: "18px",
-                    lineHeight: "25.2px",
-                    color: "#FFF",
-                    background: "none",
-                    border: "none",
-                    cursor: "pointer",
-                    padding: 0,
-                    textAlign: "left",
-                    display: "block",
-                    width: "100%",
-                    textDecoration: "none",
-                  };
-                  const isAnchor = item.href.startsWith("#");
                   const isPageLink = item.href.startsWith("/");
                   if (isPageLink) {
                     return (
@@ -305,7 +204,7 @@ export function Navbar({ alwaysVisible = false }: NavbarProps) {
                         key={item.href}
                         href={item.href}
                         onClick={() => setOpen(false)}
-                        style={expandedLinkStyle}
+                        className="nav-link-mobile"
                       >
                         {item.label}
                       </Link>
@@ -320,7 +219,7 @@ export function Navbar({ alwaysVisible = false }: NavbarProps) {
                         beginNavScroll(1800);
                         setOpen(false);
                       }}
-                      style={expandedLinkStyle}
+                      className="nav-link-mobile"
                     >
                       {item.label}
                     </Link>
@@ -328,10 +227,10 @@ export function Navbar({ alwaysVisible = false }: NavbarProps) {
                 })}
               </div>
 
-              {/* Gap between FAQ and button: 40.69px */}
+              {/* Gap between FAQ and button */}
               <div style={{ height: "40.69px" }} />
 
-              {/* Button — 28.96px left, 29.32px right, 29.62px bottom */}
+              {/* CTA Button */}
               <div style={{ paddingLeft: "28.96px", paddingRight: "29.32px", paddingBottom: "29.62px" }}>
                 <button
                   onClick={() => {
@@ -339,41 +238,10 @@ export function Navbar({ alwaysVisible = false }: NavbarProps) {
                     setOpen(false);
                   }}
                   aria-label="Get in touch"
-                  className="cta-btn"
-                  style={{ width: "100%", position: "relative", overflow: "visible" }}
+                  className="cta-btn-glass"
+                  style={{ width: "100%" }}
                 >
-                  <div className="cta-glow-bottom" />
-
-                  {/* Top-left white vector highlight — exact Figma spec */}
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="128.12553"
-                    height="22.30476"
-                    viewBox="0 0 184 33"
-                    fill="none"
-                    style={{
-                      position: "absolute",
-                      top: 0,
-                      left: 0,
-                      mixBlendMode: "plus-lighter",
-                      filter: "blur(2px)",
-                      pointerEvents: "none",
-                      zIndex: 1,
-                    }}
-                  >
-                    <g filter="url(#filter0_f_mobile_restored)" style={{ mixBlendMode: "plus-lighter" }}>
-                      <path d="M143.778 1.00391H20.2911C17.7292 1.00391 15.6523 3.08075 15.6523 5.64266C15.6523 10.4133 25.9069 15.7626 30.4201 14.2169C57.5352 4.9303 113.303 1.51668 143.778 1.00391Z" fill="white" />
-                    </g>
-                    <defs>
-                      <filter id="filter0_f_mobile_restored" x="-24.3477" y="-38.9961" width="208.126" height="93.4845" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
-                        <feFlood floodOpacity="0" result="BackgroundImageFix" />
-                        <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
-                        <feGaussianBlur stdDeviation="20" result="effect1_foregroundBlur" />
-                      </filter>
-                    </defs>
-                  </svg>
-
-                  <span className="cta-btn-text">Get in Touch</span>
+                  <span className="cta-btn-glass-text">Get in Touch</span>
                 </button>
               </div>
             </div>
@@ -384,156 +252,242 @@ export function Navbar({ alwaysVisible = false }: NavbarProps) {
   );
 }
 
-const ctaStyles = `
-  @keyframes navbar-polar-spin {
-    from { transform: translate(-50%, -50%) rotate(0deg); }
-    to { transform: translate(-50%, -50%) rotate(360deg); }
+const glassNavStyles = `
+  /* ═══════════════════════════════════════════════════════════════════════════
+     GLASS NAVBAR — Clean frosted-glass with pixelated button effects
+  ═══════════════════════════════════════════════════════════════════════════ */
+
+  /* ─── Pixel dissolve keyframes ─── */
+  @keyframes pixel-noise {
+    0%   { background-position: 0% 0%; }
+    25%  { background-position: 100% 0%; }
+    50%  { background-position: 100% 100%; }
+    75%  { background-position: 0% 100%; }
+    100% { background-position: 0% 0%; }
   }
-  @keyframes git-sweep-bottom {
-    0%   { transform: translate(0%, 0%);    opacity: 0.85; }
-    100% { transform: translate(-100%, 0%); opacity: 0; }
+
+  @keyframes pixel-glitch {
+    0%, 100% { clip-path: inset(0 0 0 0); }
+    10%  { clip-path: inset(8% 0 85% 0); }
+    20%  { clip-path: inset(65% 0 5% 0); }
+    30%  { clip-path: inset(40% 0 42% 0); }
+    40%  { clip-path: inset(0 0 0 0); }
   }
-  @keyframes git-sweep-top {
-    0%   { transform: translate(0%, 0%);   opacity: 0.85; }
-    100% { transform: translate(100%, 0%); opacity: 0; }
+
+  @keyframes pixel-shimmer {
+    0%   { mask-position: -200% 0; -webkit-mask-position: -200% 0; }
+    100% { mask-position: 200% 0; -webkit-mask-position: 200% 0; }
   }
-  @keyframes glowPulse {
-    0%   { opacity: 0.6; transform: translateX(-50%) scale(0.95); }
-    100% { opacity: 1;   transform: translateX(-50%) scale(1.05); }
+
+  /* ─── Glass Nav Container ─── */
+  .glass-nav {
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(24px) saturate(1.4);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+      0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+      0 4px 24px rgba(0, 0, 0, 0.3);
   }
-  .cta-btn {
+
+  .glass-nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.04) 0%,
+      rgba(255, 255, 255, 0.00) 100%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── Desktop Nav Links — sleek with pixel hover ─── */
+  .nav-link-desktop {
     position: relative;
-    width: 93.805px;
-    height: 32.151px;
-    background: linear-gradient(90deg, #1240D6 0%, #3D6BFF 50%, #6B8FFF 100%);
-    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 140%;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.55);
+    background: none;
     border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    padding: 6px 14px;
+    border-radius: 8px;
+    transition: color 0.2s ease, background 0.2s ease;
+    overflow: hidden;
+    image-rendering: auto;
+  }
+
+  .nav-link-desktop::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    opacity: 0;
+    background:
+      repeating-conic-gradient(
+        rgba(255, 255, 255, 0.06) 0% 25%,
+        transparent 0% 50%
+      ) 0 0 / 4px 4px;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Pixel overlay on hover */
+  .nav-link-desktop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    opacity: 0;
+    background-image:
+      linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.08) 45%,
+        rgba(255, 255, 255, 0.12) 50%,
+        rgba(255, 255, 255, 0.08) 55%,
+        transparent 100%
+      );
+    background-size: 200% 100%;
+    mask-image: repeating-conic-gradient(#000 0% 25%, transparent 0% 50%) 0 0 / 3px 3px;
+    -webkit-mask-image: repeating-conic-gradient(#000 0% 25%, transparent 0% 50%) 0 0 / 3px 3px;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .nav-link-desktop:hover {
+    color: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .nav-link-desktop:hover::before {
+    opacity: 1;
+    animation: pixel-noise 2s steps(4) infinite;
+  }
+
+  .nav-link-desktop:hover::after {
+    opacity: 1;
+    animation: pixel-shimmer 1.8s linear infinite;
+  }
+
+  /* Active indicator — thin pixel bar */
+  .nav-link-desktop:active {
+    transform: scale(0.97);
+  }
+
+  /* ─── Mobile Nav Links ─── */
+  .nav-link-mobile {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 25.2px;
+    color: rgba(255, 255, 255, 0.7);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+    display: block;
+    width: 100%;
+    text-decoration: none;
+    position: relative;
+    transition: color 0.2s ease;
+  }
+
+  .nav-link-mobile:hover {
+    color: #FFF;
+  }
+
+  /* ─── CTA Button — Glass pill with pixel texture ─── */
+  .cta-btn-glass {
+    position: relative;
+    height: 34px;
+    padding: 0 20px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: visible;
+    overflow: hidden;
+    transition: all 0.25s ease;
   }
-  .navbar-polar {
-    z-index: 1;
-    opacity: 0.5;
-    transition: opacity 0.3s ease;
-  }
-  .navbar-polar::before {
+
+  .cta-btn-glass::before {
     content: '';
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 160%;
-    height: 420%;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    background: conic-gradient(
-      from 0deg,
-      transparent 0deg,
-      transparent 28deg,
-      rgba(255,255,255,0.9) 42deg,
-      rgba(122,155,255,0.95) 54deg,
-      transparent 72deg,
-      transparent 180deg,
-      rgba(70,111,255,0.6) 214deg,
-      rgba(187,201,248,0.85) 230deg,
-      transparent 248deg,
-      transparent 360deg
-    );
-    filter: blur(16px);
-    opacity: 0.45;
-    animation: navbar-polar-spin 9s linear infinite;
-  }
-  .navbar-polar::after {
-    content: '';
-    position: absolute;
-    inset: 1px;
-    border-radius: 9px;
-    background:
-      radial-gradient(circle at 18% 0%, rgba(255,255,255,0.18), transparent 26%),
-      radial-gradient(circle at 82% 100%, rgba(70,111,255,0.14), transparent 30%);
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
-  }
-  .group\/navbar:hover .navbar-polar,
-  .navbar-polar--active {
-    opacity: 0.85;
-  }
-  .cta-btn::before {
-    content: '';
-    position: absolute;
-    inset: -2px;
-    border-radius: 12px;
-    background: linear-gradient(90deg, #1746EA, #557BFF, #BBC9F8);
-    opacity: 0.35;
-    filter: blur(2px);
-    z-index: 0;
-  }
-  .cta-btn::after {
-    content: '';
-    position: absolute;
-    inset: 1px;
-    border-radius: 9px;
-    border: 1px solid rgba(255,255,255,0.25);
-    pointer-events: none;
-    z-index: 3;
-  }
-  .cta-btn:hover {
-    filter: brightness(1.12);
-  }
-  .cta-btn-text {
-    position: relative;
-    z-index: 4;
-    color: #FFF;
-    text-align: center;
-    text-shadow: 0 0 20px #1746EA, 0 0 20px #042698;
-    font-family: 'Poppins', sans-serif;
-    font-size: 10px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: normal;
-    text-transform: uppercase;
-  }
-  .cta-glow {
-    position: absolute;
-    bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 120px;
-    height: 35px;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .cta-sweep {
     position: absolute;
     inset: 0;
     border-radius: 10px;
-    overflow: hidden;
+    opacity: 0;
+    background:
+      repeating-conic-gradient(
+        rgba(85, 123, 255, 0.12) 0% 25%,
+        transparent 0% 50%
+      ) 0 0 / 3px 3px;
+    transition: opacity 0.3s ease;
     pointer-events: none;
-    z-index: 2;
   }
-  .cta-sweep span:nth-child(1) {
+
+  .cta-btn-glass::after {
+    content: '';
     position: absolute;
-    width: 300%;
-    height: 300%;
-    bottom: -10px;
-    right: -250%;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(187,201,248,0.55), transparent 60%);
-    filter: blur(2px);
-    animation: git-sweep-bottom 3s linear infinite alternate;
-    clip-path: inset(0);
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    border-radius: 10px 10px 0 0;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.00) 100%
+    );
+    pointer-events: none;
   }
-  .cta-sweep span:nth-child(2) {
-    position: absolute;
-    width: 300%;
-    height: 300%;
-    top: -10px;
-    left: -250%;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(187,201,248,0.55), transparent 60%);
-    filter: blur(2px);
-    animation: git-sweep-top 3s linear infinite alternate;
-    clip-path: inset(0);
+
+  .cta-btn-glass:hover {
+    border-color: rgba(85, 123, 255, 0.3);
+    background: rgba(85, 123, 255, 0.08);
+    box-shadow:
+      0 0 20px rgba(85, 123, 255, 0.12),
+      0 0 0 1px rgba(85, 123, 255, 0.1) inset;
+  }
+
+  .cta-btn-glass:hover::before {
+    opacity: 1;
+    animation: pixel-noise 1.5s steps(4) infinite;
+  }
+
+  .cta-btn-glass:active {
+    transform: scale(0.97);
+  }
+
+  .cta-btn-glass-text {
+    position: relative;
+    z-index: 4;
+    color: rgba(255, 255, 255, 0.85);
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+  }
+
+  .cta-btn-glass:hover .cta-btn-glass-text {
+    color: #FFF;
   }
 `;
