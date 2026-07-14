@@ -18,7 +18,9 @@ import {
 /* ─── Static params ─────────────────────────────────────────────────────── */
 export async function generateStaticParams() {
   const posts = await getAllPostIds();
-  return posts.map((p) => ({ id: String(p.id) }));
+  return posts
+    .filter((p) => p.id != null)
+    .map((p) => ({ id: String(p.id) }));
 }
 
 /* ─── Metadata ──────────────────────────────────────────────────────────── */

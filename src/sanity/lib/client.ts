@@ -148,7 +148,7 @@ export async function getPostById(id: number) {
 /** Fetch all post ids for generateStaticParams */
 export async function getAllPostIds(): Promise<{ id: number }[]> {
   return client.fetch(
-    `*[_type == "post"]{ id }`,
+    `*[_type == "post" && defined(id)]{ id }`,
     {},
     { next: { revalidate: 60 } }
   );

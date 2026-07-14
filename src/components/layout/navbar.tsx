@@ -309,6 +309,9 @@ const glassNavStyles = `
   /* ─── Desktop Nav Links — sleek with pixel hover ─── */
   .nav-link-desktop {
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-family: 'Poppins', sans-serif;
     font-weight: 400;
     font-size: 14px;
@@ -319,7 +322,8 @@ const glassNavStyles = `
     border: none;
     cursor: pointer;
     white-space: nowrap;
-    padding: 6px 14px;
+    padding: 0 14px;
+    height: 34px;
     border-radius: 8px;
     transition: color 0.2s ease, background 0.2s ease;
     overflow: hidden;
