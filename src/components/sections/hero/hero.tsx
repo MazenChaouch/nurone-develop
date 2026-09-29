@@ -7,6 +7,7 @@ import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { useIntro } from "@/context/intro-context";
 import { useContact } from "@/context/contact-context";
+import GradientButton from "@/components/ui/gradient-button";
 
 export function HeroSection() {
   const { activated, activate, setHoverOrigin } = useIntro();
@@ -198,83 +199,21 @@ export function HeroSection() {
           {/* CTAs */}
           <div
             className="flex items-center justify-center"
-            style={{ gap: isMobile ? "12px" : "16px", flexWrap: "wrap" }}
+            style={{ gap: isMobile ? "12px" : "16px", flexWrap: "wrap", marginTop: "12px" }}
           >
-            <button
+            <GradientButton 
+              label="Request Access" 
+              variant="light"
               onClick={openContact}
-              aria-label="Request Access"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                backgroundColor: "#FFFFFF",
-                borderRadius: "8px",
-                width: isMobile ? "158px" : "140px",
-                height: "40px",
-                flexShrink: 0,
-                cursor: "pointer",
-                border: "none",
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: "Poppins, sans-serif",
-                  fontWeight: 600,
-                  fontSize: "12px",
-                  lineHeight: "100%",
-                  letterSpacing: "0.02em",
-                  textTransform: "capitalize",
-                  color: "#001F8C",
-                  textAlign: "center",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                Request Access
-              </span>
-            </button>
+              className="w-[158px] md:w-[160px] h-[50px] shadow-lg"
+            />
 
-            <Link
-              href="#"
-              aria-label="Learn more"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: isMobile ? "158px" : "140px",
-                height: "56px",
-                flexShrink: 0,
-                position: "relative",
-              }}
-            >
-              <img
-                src="/svgs/learn more.webp"
-                alt="Learn more"
-                loading="lazy"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "fill",
-                }}
+            <Link href="#" aria-label="Learn more">
+              <GradientButton 
+                label="Explore Labs" 
+                variant="blue"
+                className="w-[158px] md:w-[160px] h-[50px]"
               />
-              <span
-                style={{
-                  position: "absolute",
-                  top: "50%",
-                  left: "50%",
-                  transform: "translate(-50%, -50%)",
-                  fontFamily: "Poppins, sans-serif",
-                  fontWeight: 600,
-                  fontSize: "13px",
-                  lineHeight: "100%",
-                  letterSpacing: "0.02em",
-                  color: "#FFFFFF",
-                  whiteSpace: "nowrap",
-                  textAlign: "center",
-                  pointerEvents: "none",
-                }}
-              >
-                Explore Labs
-              </span>
             </Link>
           </div>
 
